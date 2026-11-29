@@ -140,6 +140,7 @@ function resetScore() {
     computerScore = 0;
     drawRoundsCounter = 0;
     userColor.remove();
+    compChoice.innerHTML = "";
     winnerStatus.innerHTML = `
   <div class= you-container> 
    <p class="you">You</p>
