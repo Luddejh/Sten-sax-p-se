@@ -62,7 +62,7 @@ body {
  height: 80px;   
 }
 
-.Scissors:hover, .Paper:hover, .Stone:hover {
+.Scissors:hover, .Paper:hover, .Rock:hover {
  background-color: rgba(0, 0, 0, 0.1);
  border-radius: 10px;   
 }
