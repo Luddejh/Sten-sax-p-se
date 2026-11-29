@@ -5,9 +5,9 @@ let winnerStatus = document.createElement("div");
 winnerStatus.className = "winnerStatus";
 choose.appendChild(winnerStatus);
 
-let stone = document.querySelector(".Stone");
+let stone = document.querySelector(".Rock");
 let scissors = document.querySelector(".Scissors");
-let Pouch = document.querySelector(".Paper");
+let paper = document.querySelector(".Paper");
 let userColor = document.querySelector(".user-color-status");
 let resetButton = document.querySelector(".reset");
 let draw = document.querySelector(".draw");
@@ -16,6 +16,7 @@ let winnerColor = document.querySelector(".winner-color");
 let userStatus = document.querySelector(".user");
 let compStatus = document.querySelector(".comp");
 let colorstatContainer = document.querySelector(".color-stat");
+let compChoice = document.querySelector(".comp-choice");
 
 //scores
 let userScore = 0;
@@ -28,12 +29,20 @@ let result = stone.addEventListener("click", () => {
 });
 
 scissors.addEventListener("click", () => {
+  console.log(scissors.className);
   userChoice(scissors.className);
   generateComputerChoice();
 });
 
-Pouch.addEventListener("click", () => {
-  userChoice(Pouch.className);
+paper.addEventListener("click", () => {
+  console.log(paper.className);
+  userChoice(paper.className);
+  generateComputerChoice();
+});
+
+stone.addEventListener("click", () => {
+  console.log(stone.className);
+  userChoice(stone.className);
   generateComputerChoice();
 });
 
@@ -54,13 +63,18 @@ function generateComputerChoice() {
   let randomElement =
     computerChoices[Math.floor(Math.random() * computerChoices.length)];
 
+  compChoice.innerHTML = `computer choice: ${randomElement}`;
   computerChoice = randomElement;
+
   generateWinner(computerChoice, userValue);
 }
 
 function generateWinner(computer, user) {
   colorstatContainer.appendChild(userColor);
   declareWinner.innerHTML = "";
+
+  console.log(`comp choice ${computer}, user choice ${user}`);
+
   if (
     (computer == "Scissors" && user == "Scissors") ||
     (computer == "Rock" && user == "Rock") ||
@@ -73,7 +87,7 @@ function generateWinner(computer, user) {
     userColor.style.backgroundColor = "#8585C7";
     drawRounds(drawRoundsCounter);
 
-    //user losese
+    //user loses
   } else if (
     (computer == "Rock" && user == "Scissors") ||
     (computer == "Scissors" && user == "Paper") ||

@@ -27,7 +27,12 @@ body {
  height: 100px;  
 }
 
-.Stone {
+.comp-choice {
+ display: flex;
+ justify-content: center; 
+}
+
+.Rock {
  height: 80px;   
 }
 
