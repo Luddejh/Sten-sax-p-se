@@ -11,6 +11,7 @@ let paper = document.querySelector(".Paper");
 let userColor = document.querySelector(".user-color-status");
 let resetButton = document.querySelector(".reset");
 let draw = document.querySelector(".draw");
+let iconContainer = document.querySelector(".icon-container");
 let declareWinner = document.querySelector(".winner-status");
 let winnerColor = document.querySelector(".winner-color");
 let userStatus = document.querySelector(".user");
@@ -31,19 +32,18 @@ let result = stone.addEventListener("click", () => {
 scissors.addEventListener("click", () => {
   console.log(scissors.className);
   userChoice(scissors.className);
-  generateComputerChoice();
+  generateComputerChoice(scissors.className);
 });
 
 paper.addEventListener("click", () => {
   console.log(paper.className);
   userChoice(paper.className);
-  generateComputerChoice();
+  generateComputerChoice(paper.className);
 });
 
 stone.addEventListener("click", () => {
-  console.log(stone.className);
   userChoice(stone.className);
-  generateComputerChoice();
+  generateComputerChoice(stone.className);
 });
 
 resetButton.addEventListener("click", () => {
@@ -59,12 +59,13 @@ function userChoice(userChoice) {
   userValue = userChoice;
 }
 
-function generateComputerChoice() {
+function generateComputerChoice(className) {
   let randomElement =
     computerChoices[Math.floor(Math.random() * computerChoices.length)];
 
-  compChoice.innerHTML = `computer choice: ${randomElement}`;
   computerChoice = randomElement;
+  iconContainer.append(stone);
+  compChoice.innerHTML = `datorns val: ${randomElement}`;
 
   generateWinner(computerChoice, userValue);
 }
@@ -80,7 +81,7 @@ function generateWinner(computer, user) {
     (computer == "Rock" && user == "Rock") ||
     (computer == "Paper" && user == "Paper")
   ) {
-    userColor.innerHTML = "It's a tie!";
+    userColor.innerHTML = "Lika!";
     user = "";
     computer = "";
     drawRoundsCounter++;
@@ -91,9 +92,9 @@ function generateWinner(computer, user) {
   } else if (
     (computer == "Rock" && user == "Scissors") ||
     (computer == "Scissors" && user == "Paper") ||
-    (computer == "Paper" && user == "Stone")
+    (computer == "Paper" && user == "Rock")
   ) {
-    userColor.innerHTML = "You lost this round!";
+    userColor.innerHTML = "Du förlora!";
     userColor.style.backgroundColor = "red";
     user = "";
     computer = "";
@@ -104,7 +105,7 @@ function generateWinner(computer, user) {
     (user == "Scissors" && computer == "Paper") ||
     (user == "Paper" && computer == "Rock")
   ) {
-    userColor.innerHTML = "You won this round!";
+    userColor.innerHTML = "Du vann!";
     userColor.style.backgroundColor = "green";
     user = "";
     computer = "";
@@ -112,11 +113,11 @@ function generateWinner(computer, user) {
   }
   winnerStatus.innerHTML = `
   <div class= you-container> 
-   <p class="you">You</p>
+   <p class="you">Du</p>
    <p class="user-score">${userScore}</p>
   </div>
   <div class= comp-container>
-  <p class="comp">Computer</p>
+  <p class="comp">Datorn</p>
   <p class="computer-score">${computerScore}</p
   </div>
   `;
